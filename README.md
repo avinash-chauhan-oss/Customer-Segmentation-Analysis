@@ -1,6 +1,6 @@
 # Customer Segmentation Analysis via Unsupervised Learning
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/avinash-chauhan-oss/Customer-Segmentation-Analysis/blob/main/notebooks/customer_segmentation.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/avinash-chauhan-oss/Customer-Segmentation-Analysis/blob/main/notebooks/01_kmeans_pca_clustering.ipynb)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![Scikit-learn](https://img.shields.io/badge/Library-Scikit--learn-F7931E.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -12,26 +12,26 @@ An end-to-end unsupervised machine learning pipeline that identifies distinct hi
 
 ## Overview
 
-Understanding customer behavior is a core challenge in data-driven business strategy. This project applies **Principal Component Analysis (PCA)** and **K-Means Clustering** to mall customer data to discover natural groupings based on income and spending patterns — without any labeled training data.
+Understanding customer behaviour is a core challenge in data-driven business strategy. This project applies **Principal Component Analysis (PCA)** and **K-Means Clustering** to mall customer data to discover natural groupings based on income and spending patterns — without any labelled training data.
 
-**Business goal:** Identify actionable customer personas to optimize marketing spend and maximize ROI.
+**Business goal:** Identify actionable customer personas to optimise marketing spend and maximise ROI.
 
 ---
 
 ## Methodology
 
 ### 1. Data Preprocessing
-- Standardized all numeric features (Annual Income, Spending Score, Age) using `StandardScaler` to ensure uniform distance metrics across dimensions.
+- Standardised all numeric features (Annual Income, Spending Score, Age) using `StandardScaler` to ensure uniform distance metrics across dimensions.
 
 ### 2. Dimensionality Reduction (PCA)
 - Applied PCA to reduce the 3D feature space to 2D principal components.
-- **77%+ of total variance** is preserved, enabling clean 2D visualization of cluster separation.
+- **77%+ of total variance** is preserved, enabling clean 2D visualisation of cluster separation.
 
 ### 3. Optimal Cluster Selection
 - Applied the **Elbow Method** on Within-Cluster Sum of Squares (WCSS) to determine the optimal number of clusters: **k = 5**.
 
 ### 4. K-Means Clustering
-- Trained K-Means (k=5) with `k-means++` initialization for stable convergence.
+- Trained K-Means (k=5) with `k-means++` initialisation for stable convergence.
 - Assigned each customer to their nearest centroid.
 
 ---
@@ -66,9 +66,14 @@ Understanding customer behavior is a core challenge in data-driven business stra
 
 ```
 Customer-Segmentation-Analysis/
+├── data/
+│   └── Mall_Customers.csv                  # Dataset (Mall Customers CSV)
+├── img/
+│   └── cluster_plot.png                    # Cluster visualisation plot
 ├── notebooks/
-│   └── customer_segmentation.ipynb   # Full pipeline notebook
-├── data/                             # Dataset (Mall Customers CSV)
+│   └── 01_kmeans_pca_clustering.ipynb      # Full pipeline notebook
+├── LICENSE
+├── preview.jpg
 └── README.md
 ```
 
@@ -76,5 +81,5 @@ Customer-Segmentation-Analysis/
 
 ## Author
 
-**Avinash Chauhan** — BS-MS Mathematics, IISER Thiruvananthapuram  
+**Avinash Chauhan** — BS-MS Mathematics, IISER Thiruvananthapuram
 🌐 [Portfolio](https://avinash-chauhan-oss.github.io)
