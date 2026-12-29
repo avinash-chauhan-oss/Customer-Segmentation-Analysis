@@ -6,15 +6,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Completed-success.svg)]()
 
-An end-to-end unsupervised machine learning pipeline that identifies distinct high-value consumer segments from retail transactional data, enabling actionable targeting strategies.
+A small unsupervised learning project that groups 200 mall customers by age, income and spending score, using PCA and K-Means.
+
+![Customer segments](img/cluster_plot.png)
 
 ---
 
 ## Overview
 
-Understanding customer behaviour is a core challenge in data-driven business strategy. This project applies **Principal Component Analysis (PCA)** and **K-Means Clustering** to mall customer data to discover natural groupings based on income and spending patterns — without any labelled training data.
-
-**Business goal:** Identify actionable customer personas to optimise marketing spend and maximise ROI.
+The [Mall Customers dataset](data/Mall_Customers.csv) has 200 customers with their age, annual income and a spending score from 1 to 100. There are no labels, so the project looks for natural groups with **PCA** and **K-Means**.
 
 ---
 
@@ -25,34 +25,28 @@ Understanding customer behaviour is a core challenge in data-driven business str
 
 ### 2. Dimensionality Reduction (PCA)
 - Applied PCA to reduce the 3D feature space to 2D principal components.
-- **77%+ of total variance** is preserved, enabling clean 2D visualisation of cluster separation.
+- The two components keep about **78% of the total variance**.
 
 ### 3. Optimal Cluster Selection
 - Applied the **Elbow Method** on Within-Cluster Sum of Squares (WCSS) to determine the optimal number of clusters: **k = 5**.
 
 ### 4. K-Means Clustering
-- Trained K-Means (k=5) with `k-means++` initialisation for stable convergence.
+- Trained K-Means (k=5) on the two components, with 10 random starts.
 - Assigned each customer to their nearest centroid.
 
 ---
 
-## Discovered Consumer Personas
+## Results
 
-| Segment | Income | Spending | Profile |
-|---------|--------|----------|---------|
-| **1 — Careful Savers** | High | Low | Financially conservative; needs trust-building |
-| **2 — Priority Targets** | High | High | Ideal customers; high-value loyalists |
-| **3 — Careless Spenders** | Low | High | Impulsive buyers; respond to promotions |
-| **4 — Sensible Shoppers** | Average | Average | Mainstream segment; needs value proposition |
-| **5 — Constrained** | Low | Low | Price-sensitive; limited discretionary spend |
+| Segment | Customers | Average age | Average income (k$) | Average spending score |
+|---------|-----------|-------------|---------------------|------------------------|
+| Older, lower-middle income, below-average spending | 59 | 53.6 | 43.8 | 38.5 |
+| Middle income, average spending | 49 | 30.5 | 61.6 | 52.6 |
+| High income, low spending | 34 | 43.3 | 88.5 | 18.6 |
+| High income, high spending | 30 | 31.7 | 90.9 | 83.3 |
+| Young, low income, high spending | 28 | 24.8 | 27.8 | 73.5 |
 
----
-
-## Key Results
-
-- **Silhouette Score ≈ 0.55** — indicates well-separated, cohesive clusters
-- Clear visual separation of all 5 clusters in 2D PCA space
-- Segment 2 ("Priority Targets") represents the highest-value cohort for targeted campaigns
+The silhouette score for k = 5 is **0.39**. The groups overlap, so they are a rough guide and not sharply separate types of customer. Other values of k give similar scores (0.38 to 0.43).
 
 ---
 
